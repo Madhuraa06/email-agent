@@ -1,0 +1,9 @@
+{
+  "apps": {
+    "email_agent": "src.graph_builder:app"
+  },
+  "source": {
+    "kind": "uv",
+    "root": "."
+  }
+}

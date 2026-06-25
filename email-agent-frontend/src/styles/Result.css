@@ -1,0 +1,11 @@
+.result-container {
+  background: #f9f9f9;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+pre {
+  background: #eee;
+  padding: 1rem;
+  border-radius: 4px;
+}

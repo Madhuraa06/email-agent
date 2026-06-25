@@ -1,0 +1,14 @@
+.form-container {
+  margin-bottom: 2rem;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 1rem;
+}
+
+select, button {
+  margin-top: 0.5rem;
+  padding: 8px;
+}

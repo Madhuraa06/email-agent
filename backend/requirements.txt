@@ -1,0 +1,15 @@
+# Core framework
+langchain==0.3.7
+langgraph==0.2.45
+
+# Groq LLM connector
+langchain-groq==0.2.1
+
+# Environment + typing
+python-dotenv==1.0.1
+pydantic==2.9.2
+typing-extensions==4.12.2
+
+# Optional: if you want to test via FastAPI later
+fastapi==0.115.0
+uvicorn==0.30.6

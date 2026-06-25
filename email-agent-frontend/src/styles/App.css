@@ -1,0 +1,479 @@
+:root {
+  color-scheme: dark;
+  --bg: #050816;
+  --bg-soft: rgba(14, 20, 39, 0.82);
+  --panel: rgba(13, 18, 34, 0.86);
+  --panel-strong: rgba(17, 24, 43, 0.96);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(135, 167, 255, 0.22);
+  --text: #f4f6ff;
+  --muted: rgba(233, 238, 255, 0.72);
+  --accent: #87a7ff;
+  --accent-2: #8ff1d1;
+  --warn: #ffbc72;
+  --danger: #ff7d8a;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+  --radius-xl: 1.6rem;
+  --radius-lg: 1.15rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(135, 167, 255, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(143, 241, 209, 0.12), transparent 28%),
+    linear-gradient(180deg, #050816 0%, #091226 46%, #050816 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 85%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-main {
+  width: min(1400px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.35rem 0 3rem;
+}
+
+.hero-panel,
+.workspace-grid,
+.panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(20, 29, 52, 0.94), rgba(8, 12, 24, 0.94));
+  box-shadow: var(--shadow);
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr;
+  gap: 1.2rem;
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  margin-bottom: 1.2rem;
+}
+
+.hero-panel::after,
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(135, 167, 255, 0.06), transparent 35%, rgba(143, 241, 209, 0.04));
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(135, 167, 255, 0.12);
+  color: #dfe8ff;
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.3vw, 4.35rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  max-width: 12ch;
+}
+
+.hero-copy p {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  margin: 1.1rem 0 0;
+}
+
+.hero-actions,
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn {
+  border-radius: 999px;
+  padding: 0.9rem 1.15rem;
+  font-weight: 700;
+}
+
+.primary-btn {
+  color: #081120;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  box-shadow: 0 18px 36px rgba(111, 147, 255, 0.24);
+}
+
+.secondary-btn,
+.ghost-btn {
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ghost-btn {
+  padding-inline: 1rem;
+}
+
+.hero-side {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.stat-card,
+.history-card,
+.message-item,
+.result-card,
+.email-detail,
+.settings-item,
+.tips,
+.empty-state,
+.notice {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.stat-card {
+  padding: 1rem 1.05rem;
+}
+
+.stat-card span,
+.stat-card small,
+.message-top span,
+.panel-header p,
+.settings-item span,
+.history-top small,
+.email-detail span {
+  color: var(--muted);
+}
+
+.stat-card strong {
+  display: block;
+  margin: 0.35rem 0 0.2rem;
+  font-size: 1.85rem;
+  letter-spacing: -0.04em;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  border-radius: var(--radius-xl);
+  padding: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.panel {
+  border-radius: var(--radius-xl);
+  padding: 1.25rem;
+}
+
+.panel-span {
+  grid-column: span 1;
+}
+
+.panel-compact {
+  min-height: 100%;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.1rem;
+}
+
+.panel-header h2,
+.panel-header h3 {
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.panel-header p {
+  margin: 0.35rem 0 0;
+  line-height: 1.6;
+}
+
+.stack {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #dfe6ff;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1rem;
+  background: rgba(4, 7, 16, 0.78);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: rgba(135, 167, 255, 0.55);
+  box-shadow: 0 0 0 4px rgba(135, 167, 255, 0.12);
+}
+
+.result-card,
+.email-detail,
+.history-card,
+.settings-item,
+.tips {
+  padding: 1rem;
+}
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.75rem;
+}
+
+.result-meta span,
+.history-top span,
+.settings-item strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(135, 167, 255, 0.12);
+  color: #dce5ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.result-meta strong,
+.email-detail strong,
+.history-card h3 {
+  font-size: 1.08rem;
+}
+
+.result-body {
+  margin: 0;
+  color: #edf1ff;
+  line-height: 1.75;
+}
+
+.empty-state,
+.notice {
+  padding: 1rem 1.05rem;
+  color: var(--muted);
+}
+
+.notice.success {
+  color: #ccffe9;
+  border-color: rgba(143, 241, 209, 0.26);
+  background: rgba(143, 241, 209, 0.08);
+}
+
+.notice.error {
+  color: #ffd6dc;
+  border-color: rgba(255, 125, 138, 0.26);
+  background: rgba(255, 125, 138, 0.08);
+}
+
+.message-list,
+.history-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.message-item {
+  width: 100%;
+  text-align: left;
+  padding: 1rem;
+  color: var(--text);
+}
+
+.message-item.active {
+  border-color: rgba(135, 167, 255, 0.42);
+  background: rgba(135, 167, 255, 0.1);
+}
+
+.message-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: start;
+  margin-bottom: 0.5rem;
+}
+
+.message-item p,
+.email-detail p,
+.history-card p,
+.tips p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.email-detail {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.history-card {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.history-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.history-card footer {
+  color: var(--accent-2);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.settings-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.settings-item strong {
+  background: rgba(143, 241, 209, 0.1);
+}
+
+.tips {
+  display: grid;
+  gap: 0.8rem;
+}
+
+@media (max-width: 1100px) {
+  .hero-panel,
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-main {
+    width: min(100% - 1rem, 1400px);
+    padding-top: 1rem;
+  }
+
+  .hero-panel,
+  .workspace-grid,
+  .panel {
+    padding: 1rem;
+  }
+
+  .hero-copy h1 {
+    max-width: none;
+  }
+
+  .form-row,
+  .settings-item,
+  .panel-header,
+  .message-top,
+  .history-top {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .navbar {
+    padding-inline: 0.85rem;
+  }
+}
